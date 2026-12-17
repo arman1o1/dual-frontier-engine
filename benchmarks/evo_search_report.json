@@ -1,0 +1,103 @@
+{
+  "run_id": "evo_log-compress_c9bab7c1",
+  "benchmark": "log-compress",
+  "baseline_score": 3511.5342,
+  "best_score": 2804.3158,
+  "improvement_pct": 20.14,
+  "winner_worker": "ember_g3_w13",
+  "winner_generation": 3,
+  "winner_island": 1,
+  "winner_metrics": {
+    "passed": true,
+    "score": 2804.3158,
+    "compressed_bytes": 8752,
+    "raw_bytes": 50967,
+    "compression_ratio": 5.8235,
+    "runtime_ms": 0.3204
+  },
+  "winner_artifact": "artifacts/best_log-compress_evo_log-compress_c9bab7c1.py",
+  "generations": [
+    {
+      "generation": 0,
+      "best_score": 3511.5342,
+      "passed_count": 4,
+      "total_candidates": 4,
+      "savant_intervention": false
+    },
+    {
+      "generation": 1,
+      "best_score": 3511.5342,
+      "gain_vs_baseline_pct": 0.0,
+      "passed_count": 13,
+      "total_candidates": 16,
+      "savant_intervention": false,
+      "duration_sec": 70.28
+    },
+    {
+      "generation": 2,
+      "best_score": 2958.3841,
+      "gain_vs_baseline_pct": 15.75,
+      "passed_count": 13,
+      "total_candidates": 16,
+      "savant_intervention": false,
+      "duration_sec": 76.09
+    },
+    {
+      "generation": 3,
+      "best_score": 2804.3158,
+      "gain_vs_baseline_pct": 20.14,
+      "passed_count": 13,
+      "total_candidates": 16,
+      "savant_intervention": true,
+      "duration_sec": 282.89
+    },
+    {
+      "generation": 4,
+      "best_score": 2804.3158,
+      "gain_vs_baseline_pct": 20.14,
+      "passed_count": 13,
+      "total_candidates": 16,
+      "savant_intervention": false,
+      "duration_sec": 89.35
+    }
+  ],
+  "savant_interventions": [
+    {
+      "generation": 3,
+      "reason": "scheduled_meta_evolution (gen 3)",
+      "seeds_generated": 4,
+      "seeds_passed": 4,
+      "best_savant_score": 2870.9901,
+      "diagnosis": "Score is compressed_bytes x runtime_ms, so Python-level token loops are usually a net loss: they save hundreds of bytes but add milliseconds. The Pareto frontier is dominated by raw-deflate level 1 with a curated zdict, plus at most a few C-level bytes.replace transforms. Failures came from invalid zdict keyword usage, bytes-vs-int token construction, and non-reversible token collisions."
+    }
+  ],
+  "telemetry": {
+    "savant": {
+      "calls": 1,
+      "errors": 0,
+      "retries": 0,
+      "prompt_tokens": 38257,
+      "cached_tokens": 0,
+      "cache_hit_rate": 0.0,
+      "completion_tokens": 22420,
+      "total_latency_sec": 189.572,
+      "completion_tok_per_sec": 118.27,
+      "narration_nudges": 0,
+      "repetition_aborts": 0
+    },
+    "ember": {
+      "calls": 63,
+      "errors": 1,
+      "retries": 6,
+      "prompt_tokens": 35752,
+      "cached_tokens": 372,
+      "cache_hit_rate": 0.0104,
+      "completion_tokens": 315356,
+      "total_latency_sec": 1967.612,
+      "completion_tok_per_sec": 160.27,
+      "narration_nudges": 0,
+      "repetition_aborts": 0
+    }
+  },
+  "total_duration_sec": 518.61
+}

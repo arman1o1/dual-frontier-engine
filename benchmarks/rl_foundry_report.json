@@ -1,0 +1,36 @@
+{
+  "run_id": "rl_be5e612b",
+  "total_rollouts": 16,
+  "verified_raw_rollouts": 16,
+  "distilled_verified_trajectories": 4,
+  "raw_artifact": "artifacts/raw_trajectories.jsonl",
+  "distilled_artifact": "artifacts/distilled_trajectories.jsonl",
+  "telemetry": {
+    "savant": {
+      "calls": 1,
+      "errors": 0,
+      "retries": 0,
+      "prompt_tokens": 18333,
+      "cached_tokens": 0,
+      "cache_hit_rate": 0.0,
+      "completion_tokens": 9860,
+      "total_latency_sec": 196.628,
+      "completion_tok_per_sec": 50.15,
+      "narration_nudges": 0,
+      "repetition_aborts": 0
+    },
+    "ember": {
+      "calls": 16,
+      "errors": 0,
+      "retries": 0,
+      "prompt_tokens": 1612,
+      "cached_tokens": 116,
+      "cache_hit_rate": 0.072,
+      "completion_tokens": 23778,
+      "total_latency_sec": 139.568,
+      "completion_tok_per_sec": 170.37,
+      "narration_nudges": 0,
+      "repetition_aborts": 0
+    }
+  }
+}

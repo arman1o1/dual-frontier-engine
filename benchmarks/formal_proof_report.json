@@ -1,0 +1,36 @@
+{
+  "run_id": "proof_z3_1caae967",
+  "backend": "z3",
+  "verified": true,
+  "verified_by": "ember_r1_w1",
+  "savant_interventions": 0,
+  "artifact": "artifacts/verified_proof_proof_z3_1caae967.py",
+  "telemetry": {
+    "savant": {
+      "calls": 0,
+      "errors": 0,
+      "retries": 0,
+      "prompt_tokens": 0,
+      "cached_tokens": 0,
+      "cache_hit_rate": 0.0,
+      "completion_tokens": 0,
+      "total_latency_sec": 0.0,
+      "completion_tok_per_sec": 0.0,
+      "narration_nudges": 0,
+      "repetition_aborts": 0
+    },
+    "ember": {
+      "calls": 16,
+      "errors": 0,
+      "retries": 0,
+      "prompt_tokens": 4096,
+      "cached_tokens": 116,
+      "cache_hit_rate": 0.0283,
+      "completion_tokens": 56226,
+      "total_latency_sec": 357.718,
+      "completion_tok_per_sec": 157.18,
+      "narration_nudges": 0,
+      "repetition_aborts": 0
+    }
+  }
+}

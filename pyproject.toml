@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dual-frontier-engine"
+version = "0.1.0"
+description = "Dual-Model Frontier Orchestrator combining SubQ Savant 1.4 (4M-token architect & cycle-breaker) with Meta Muse Ember 1.1 (high-velocity parallel execution muscle)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Arman" },
+]
+keywords = ["llm", "orchestrator", "evolutionary-search", "formal-verification", "rl", "subq-savant", "muse-ember"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "openai>=1.50.0",
+    "python-dotenv>=1.0.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "httpx>=0.27.0",
+    "z3-solver>=4.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/arman1o1/dual-frontier-engine"
+Repository = "https://github.com/arman1o1/dual-frontier-engine"
+Issues = "https://github.com/arman1o1/dual-frontier-engine/issues"
+
+[project.scripts]
+dual-frontier = "cli:app"
+
+[tool.setuptools]
+py-modules = ["cli", "preflight_check"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "cartridges*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 110
+extend-exclude = ["artifacts", "benchmarks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
