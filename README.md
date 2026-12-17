@@ -1,4 +1,8 @@
-# Dual-Model Frontier Orchestrator (`dual_frontier_engine`)
+# Dual-Model Frontier Orchestrator (`dual-frontier-engine`)
+
+[![CI](https://github.com/arman1o1/dual-frontier-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/arman1o1/dual-frontier-engine/actions/workflows/ci.yml)
+![Python 3.10-3.13](https://img.shields.io/badge/python-3.10--3.13-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 A production-grade, fault-tolerant Python orchestration engine that pairs two asymmetric frontier models into a single closed-loop system:
 
@@ -8,7 +12,7 @@ A production-grade, fault-tolerant Python orchestration engine that pairs two as
 ## Architecture
 
 ```text
-dual_frontier_engine/
+dual-frontier-engine/
 ├── .env.example
 ├── .gitignore
 ├── .github/workflows/ci.yml
@@ -34,6 +38,14 @@ dual_frontier_engine/
     └── test_guardrails_and_core.py
 ```
 
+## Verified Benchmark Highlights ([`benchmarks/`](benchmarks/))
+
+| Mode | Workload | Verified Outcome | Artifacts |
+|---|---|---|---|
+| **Mode 1 (`evo-search`)** | `log-compress` (4 gens x 16 workers) | Baseline `3,511.53` -> Winner `2,804.32` (**`-20.14%`**, `5.8235x` ratio at `0.3204 ms` across 3 unseen corpora; `160.27 tok/s` per stream / `~958 tok/s` aggregate across `63` calls; Gen 3 Savant intervention injected `4/4` passing seeds, best `2,870.99`) | [evo_search_report.json](benchmarks/evo_search_report.json), [best_log-compress.py](benchmarks/best_log-compress.py) |
+| **Mode 3 (`formal-proof`)** | `ring-buffer` (Z3, 16 workers) | **`PROOF_VERIFIED`** in Round 1 (`ember_r1_w1`, `16/16` Ember calls at `157.18 tok/s`, `0` Savant escalations) | [formal_proof_report.json](benchmarks/formal_proof_report.json), [verified_proof_proof_z3_1caae967.py](benchmarks/verified_proof_proof_z3_1caae967.py) |
+| **Mode 4 (`rl-foundry`)** | 4 tasks x 4 rollouts -> Savant Hindsight Distiller | `16/16` verified raw rollouts (`170.37 tok/s`) distilled into **`4/4`** sandbox-reverified ShareGPT/GRPO `<think>` trajectories (`lru_ttl_cache`, `interval_merger`, `toposort_lex`, `consistent_hash_ring`) | [rl_foundry_report.json](benchmarks/rl_foundry_report.json), [distilled_trajectories.jsonl](benchmarks/distilled_trajectories.jsonl) |
+
 ## Non-Negotiable API Guardrails (`core/clients.py`)
 
 | Model | Guardrail | Enforcement |
@@ -52,7 +64,8 @@ dual_frontier_engine/
 ## Quick Start
 
 ```bash
-cd dual_frontier_engine
+git clone https://github.com/arman1o1/dual-frontier-engine.git
+cd dual-frontier-engine
 uv venv
 # Linux/macOS: source .venv/bin/activate
 # Windows:     .\.venv\Scripts\Activate.ps1
